@@ -24,6 +24,6 @@ The net goal of RoboSim is to create a Box with the following IO:
 8 Analog Outputs (0-5V range)
 1 Serial Port
 
-The Heart of the RoboSim will be an arduino Uno, running a real-time plant model of the robot mechanical hardware.
+The Heart of the RoboSim will be an arduino Uno, reading/writing data and communicating with a plant model of the robot mechanical hardware.
 
 Future expansion will allow for the RoboSim to generate I2C, SPI, pre-recorded camera images, and Ethernet signals.
