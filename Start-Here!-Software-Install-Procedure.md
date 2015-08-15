@@ -44,8 +44,3 @@ Install using default options.
 Download from http://downloads.arduino.cc/arduino-1.6.5-r2-windows.exe
 Install using default options.
 
-
-# 7. MariaMole
-
-Download from http://skylineservers.dl.sourceforge.net/project/mariamole/MariaMole_Installer.exe 
-Install using default options
