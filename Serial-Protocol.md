@@ -40,7 +40,7 @@ For proper behavior, the Arduino requires the serial port be set to 115200 baud,
 | 10 | Quad Encoder 4 output MSB | signed 16 |(1ms/bit)  |
 | 11 | Quad Encoder 4 output LSB |           |           |
 
-(0 txed first, n rxed last)
+(0 txed first, n txed last)
 
 Note - quad encoder outputs are in ms per full period of quadrature output. Values are signed, where positive times yield forward motion, and negative times yield backward motion. Any specified period longer than 30 seconds (ie, value > 30,000 or < -30,000) will mean "Stopped"
 
