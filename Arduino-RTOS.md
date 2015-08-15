@@ -55,7 +55,7 @@ After initializing, the task should go into an infinite loop. This is the main c
   
     }
 
-Obviously, "<Task Actions>" consists of some code which is run by the task.
+Obviously, "Task Actions" consists of some code which is run by the task.
 
 Important to note is the vTaskDelayUntil call. This is a special RTOS function which allows the task to tell the operating system "I don't need to always run! Put me to sleep and don't run me until after some amount of time", where "some amount of time" is related to the interval at which the task should be called, minus the time it took to complete the task. In this way, there is a sort-of handshaking between the RTOS and its tasks. The RTOS wakes up a task, the task does its thing, then tells the RTOS when to wake it up again. In this way, the tasks will yeild the processor resource to whatever other tasks need it.
 
