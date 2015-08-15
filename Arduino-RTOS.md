@@ -32,7 +32,29 @@ Just as there are many versions of Linux or Windows, there are also many RTOS's.
 
 All of the files for the RTOS version of the RoboSim software are located in \RoboSim\ArduinoSrc_RTOS\RoboSim_rtos. 
 
-The main file to start looking at is "RoboSim_rtos.ino"
+The main file to start looking at is "RoboSim_rtos.ino" It's the standard arduino main .ino file, with the required setup() and loop() functions.
+
+Prior to setup, you'll see the functions we use to define the processes. These are like the different pieces of software on your PC. Each is an independent task which performs a specific action or set of actions. All tasks currently do not return ever, since they should run for the duration of the time RoboSim is turned on. 
+
+### Task Function Details
+Task functions must take the format:
+
+`static void vTaskFcnName(void *pvParameters) `
+
+Within each task function, you'll see the first few lines where the task does initialization of any variables it needs before it starts running.
+
+After initializing, the task should go into an infinite loop. This is the main content of the task:
+
+`  for(;;)`
+  `{`
+    `vTaskDelayUntil( &xLastWakeTime, xFrequency );`
+    `//send packet back to PC`
+    `send_packet_to_pc();`
+    `#ifdef ENABLE_TASK_DEBUG_PRINT`
+    `Serial.println("Finished loop of Tx");`
+    `Serial.flush();`
+    `#endif `
+  `}`
 
 ## Processes We Define
 
