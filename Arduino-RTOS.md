@@ -47,13 +47,13 @@ Within each task function, you'll see the first few lines where the task does in
 
 After initializing, the task should go into an infinite loop. This is the main content of the task:
 
-  for(;;)
-  {
-    vTaskDelayUntil( &xLastWakeTime, xFrequency );
-
-    <Task Actions>
-
-  }
+    for(;;)
+    {
+      vTaskDelayUntil( &xLastWakeTime, xFrequency );
+  
+      <Task Actions>
+  
+    }
 
 Obviously, "<Task Actions>" consists of some code which is run by the task.
 
