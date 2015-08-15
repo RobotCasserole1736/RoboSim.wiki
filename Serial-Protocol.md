@@ -6,8 +6,8 @@ For PC-Arduino communications, a basic serial protocol was established for fast 
 
 For proper behavior, the Arduino requires the serial port be set to 115200 baud, 8 data bits, 1 stop bit, and no parity. Having a timeout is also a good idea (length is application-specific)
 
-# Packet Definition
-## Arduino->Plant Packet Definition:
+# Packet Definitions
+## Arduino->PC Packet Definition:
 | byte | Description | Units | Conversion |
 |---|------------------------|-----|--------------|
 | 0 | start of packet marker | N/A |  always '~' |
@@ -21,4 +21,33 @@ For proper behavior, the Arduino requires the serial port be set to 115200 baud,
 
 0'th byte is rxed first, nth byte is rxed last.
 
+
+## PC->Arduino Packet Definition:
+
+
+| byte | Description         | Units | Conversion   |
+|---|------------------------|-------|--------------|
+| 0 | start of packet marker | N/A   | always '~'   |
+| 1 | bit-packed digital outputs | N/A | N/A |
+| 2 | analog output 1         | unsigned 8   | 0.019607 volts/bit (0-5V range) |
+| 3 | analog output 2         | unsigned 8   | 0.019607 volts/bit (0-5V range) |
+| 4 | Quad Encoder 1 output MSB  | signed 16 | (1ms/bit) |
+| 5 | Quad Encoder 1 output LSB  |           |           |
+| 6 | Quad Encoder 2 output MSB  | signed 16 | (1ms/bit) |
+| 7 | Quad Encoder 2 output LSB  |           |           |
+| 8 | Quad Encoder 3 output MSB  | signed 16 | (1ms/bit) |
+| 9 | Quad Encoder 3 output LSB  |           |           |
+| 10 | Quad Encoder 4 output MSB | signed 16 |(1ms/bit)  |
+| 11 | Quad Encoder 4 output LSB |           |           |
+
+(0 txed first, n rxed last)
+
+Note - quad encoder outputs are in ms per full period of quadrature output. Values are signed, where positive times yield forward motion, and negative times yield backward motion. Any specified period longer than 30 seconds (ie, value > 30,000 or < -30,000) will mean "Stopped"
+
 # Timing Considerations 
+
+On the PC side, it is best to transmit a packet as soon as it is ready, and then listen for the arduino's packet. Block until a packet is recieved, then read it, process it, generate a new one, tx it, and wait again.
+
+This should ensure that the arduino will always have a packet ready as soon as it tries to read, and sent packets are processed as swiftly as possible.
+
+Additionally, at least one side (possibly both) should flush the IO buffer after every read to ensure that the most up-to-date packet was read, and the buffer isn't building up (not desired in a real time system).
