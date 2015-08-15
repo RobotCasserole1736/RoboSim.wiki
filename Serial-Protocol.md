@@ -9,7 +9,7 @@ For proper behavior, the Arduino requires the serial port be set to 115200 baud,
 # Packet Definition
 ## Arduino->Plant Packet Definition:
 | byte | Description | Units | Conversion |
-| - | ---------------------- | --- | ------------ |
+|---|------------------------|-----|--------------|
 | 0 | start of packet marker | N/A |  always '~' |
 | 1 | bit-packed digital inputs | N/A | N/A |
 | 2 | motor 1 voltage | signed int8 | 0.09375 V/bit (-12 to 12 V range) |
