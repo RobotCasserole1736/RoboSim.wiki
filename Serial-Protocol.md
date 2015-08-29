@@ -18,6 +18,7 @@ For proper behavior, the Arduino requires the serial port be set to 115200 baud,
 | 5 | motor 4 voltage | signed int8 | 0.09375 V/bit |
 | 6 | motor 5 voltage | signed int8 | 0.09375 V/bit |
 | 7 | motor 6 voltage | signed int8 | 0.09375 V/bit |
+| 8 | checksum        | bits        | bitwise XOR of all other bytes |
 
 0'th byte is rxed first, nth byte is rxed last.
 
