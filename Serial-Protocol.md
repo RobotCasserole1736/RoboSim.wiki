@@ -4,7 +4,7 @@ For PC-Arduino communications, a basic serial protocol was established for fast 
 
 # Arduino Serial Configuration
 
-For proper behavior, the Arduino requires the serial port be set to 115200 baud, 8 data bits, 1 stop bit, and no parity. Having a timeout is also a good idea (length is application-specific)
+For proper behavior, the Arduino requires the serial port be set to 115200 baud, 8 data bits, 2 stop bits, and an even parity bit. Having a timeout is also a good idea (length is application-specific)
 
 # Packet Definitions
 ## Arduino->PC Packet Definition:
